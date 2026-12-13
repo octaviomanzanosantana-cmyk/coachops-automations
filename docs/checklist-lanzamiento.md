@@ -19,9 +19,10 @@
 
 ## Stack disponible de Octavio
 
-- [x] Vercel disponible para landing, SEO, API routes y webhooks.
-- [x] Supabase disponible para lista de espera, leads, licencias, eventos y entrega controlada.
-- [x] SiteGround cloud con Node y PostgreSQL disponible para workers o procesos largos si hacen falta.
+- [x] Decisión: landing en Vercel Pro de empresa desde repo GitHub, Root `apps/web`, Output `.`; no publicar hasta conectar team empresa.
+- [x] GitHub privado subido 48/49 archivos; falta `ci.yml` por permiso workflows.
+- [ ] Supabase existente solo si se confirma coste incremental cero para lista de espera, leads, licencias, eventos y entrega controlada.
+- [x] SiteGround cloud con Node y PostgreSQL como ruta principal API/workers.
 - [ ] Decidir dominio/marca antes de publicar la landing.
 - [ ] No convertir el producto vendido en dependencia de nuestro servidor salvo versión hosted premium validada.
 
