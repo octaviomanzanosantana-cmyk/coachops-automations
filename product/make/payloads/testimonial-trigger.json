@@ -1,0 +1,8 @@
+{
+  "event_id": "evt_test_testimonial_001",
+  "test_mode": true,
+  "client_name": "Alex Example",
+  "client_email": "alex@example.com",
+  "milestone": "Completed example programme",
+  "triggered_at": "2026-12-20T10:00:00Z"
+}
