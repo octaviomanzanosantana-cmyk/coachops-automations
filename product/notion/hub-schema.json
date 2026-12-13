@@ -1,0 +1,63 @@
+{
+  "version": "0.2.0",
+  "databases": {
+    "Clients": [
+      "Name",
+      "Email",
+      "Status",
+      "Source",
+      "Program",
+      "Start date",
+      "Intake status",
+      "Next session",
+      "Last automation event",
+      "Notes"
+    ],
+    "Leads": [
+      "Name",
+      "Email",
+      "Status",
+      "Consent basis",
+      "Consent date",
+      "Source",
+      "Nurture step",
+      "Last email at",
+      "Next follow-up",
+      "Notes"
+    ],
+    "Sessions": [
+      "Session",
+      "Client email",
+      "Starts at",
+      "Ends at",
+      "Time zone",
+      "Status",
+      "Meeting link",
+      "Reminder 24h sent",
+      "Reminder 1h sent",
+      "Calendar event ID",
+      "Notes"
+    ],
+    "Testimonials": [
+      "Client name",
+      "Email",
+      "Status",
+      "Permission",
+      "Quote",
+      "Before",
+      "After",
+      "Submitted at",
+      "Publish URL",
+      "Notes"
+    ],
+    "Tasks": [
+      "Task",
+      "Type",
+      "Status",
+      "Due",
+      "Related email",
+      "Source scenario",
+      "Notes"
+    ]
+  }
+}
