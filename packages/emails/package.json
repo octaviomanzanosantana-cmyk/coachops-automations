@@ -1,0 +1,7 @@
+{
+  "main": "index.js",
+  "name": "@coachops/emails",
+  "private": true,
+  "type": "module",
+  "version": "0.2.0"
+}
