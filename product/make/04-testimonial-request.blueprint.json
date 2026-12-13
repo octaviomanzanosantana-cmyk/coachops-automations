@@ -1,0 +1,60 @@
+{
+  "format": "coachops-make-blueprint-specification",
+  "version": "0.2.0",
+  "native_make_import_tested": false,
+  "connections_required": [
+    "Make account",
+    "Notion connection",
+    "Buyer email connection"
+  ],
+  "global_rules": [
+    "Normalise email to lowercase",
+    "Search before create",
+    "Carry event_id through every module",
+    "Re-read status immediately before delayed sends",
+    "Route test_mode email to coach inbox",
+    "On error create/log Automation error task with scenario, step and event_id"
+  ],
+  "id": "CO-04",
+  "name": "CoachOps CO-04 Testimonial Request",
+  "tier": "Pro",
+  "trigger": {
+    "type": "manual_or_client_completed",
+    "payload": "payloads/testimonial-trigger.json"
+  },
+  "modules": [
+    {
+      "step": 1,
+      "app": "Notion/webhook",
+      "action": "Check client not already Submitted or Declined"
+    },
+    {
+      "step": 2,
+      "app": "Notion",
+      "action": "Create/update Testimonials Status=Asked"
+    },
+    {
+      "step": 3,
+      "app": "Email",
+      "action": "Send T1 request",
+      "copy_ref": "copy/email-library.md#t1"
+    },
+    {
+      "step": 4,
+      "app": "Scheduler/checker",
+      "action": "After 5 days re-read status; send T2 once only if still Asked"
+    },
+    {
+      "step": 5,
+      "app": "Form webhook",
+      "action": "Store quote, before, after and explicit permission; set Submitted; send T3; create review task"
+    },
+    {
+      "step": 6,
+      "app": "Human review",
+      "action": "Approve/publish only within selected permission"
+    }
+  ],
+  "idempotency_key": "lowercase email + milestone",
+  "qa_ref": "guides/qa-dry-run-checklist.md#co-03co-04-pro"
+}
