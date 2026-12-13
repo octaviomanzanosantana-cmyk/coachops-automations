@@ -1,0 +1,10 @@
+{
+  "event_id": "evt_test_lead_001",
+  "test_mode": true,
+  "name": "Jamie Example",
+  "email": "jamie@example.com",
+  "source": "lead_magnet",
+  "consent_basis": "explicit_opt_in",
+  "consent_date": "2026-12-20T10:00:00Z",
+  "topic": "Example topic"
+}
