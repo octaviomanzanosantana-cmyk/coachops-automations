@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoachOps Automations — The Client Flow Pack for Coaches &amp; Consultants</title>
+<meta name="coachops-api-endpoint" content="">
+<meta name="description" content="Install the client operations you keep doing by hand — onboarding, nurture, reminders and testimonials — with Make workflow blueprints, a Notion hub and editable email templates.">
+<style>
+  :root{
+    --ink:#17202b; --muted:#5b6b7c; --line:#e3e9f0; --bg:#f7f9fc; --card:#ffffff;
+    --brand:#1f5eff; --brand-dark:#1748c4; --accent:#0e9f6e; --soft:#eaf1ff; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--brand)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .logo{font-weight:800;letter-spacing:-.02em;font-size:1.05rem}
+  .logo span{color:var(--brand)}
+  .nav nav{display:flex;gap:20px;font-size:.95rem}
+  .nav nav a{color:var(--muted);text-decoration:none}
+  .nav nav a:hover{color:var(--ink)}
+  .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;
+       padding:13px 22px;border-radius:999px;border:1px solid var(--brand);transition:background .15s ease}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.secondary{background:transparent;color:var(--brand)}
+  .btn.secondary:hover{background:var(--soft)}
+  .btn.small{padding:9px 16px;font-size:.92rem}
+  .hero{padding:72px 0 56px;text-align:center}
+  .eyebrow{display:inline-block;background:var(--soft);color:var(--brand-dark);font-weight:700;font-size:.82rem;
+           letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+  h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;letter-spacing:-.03em;margin:20px auto 16px;max-width:820px}
+  .lead{font-size:1.18rem;color:var(--muted);max-width:720px;margin:0 auto 28px}
+  .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .micro{font-size:.9rem;color:var(--muted);margin-top:14px}
+  section{padding:56px 0}
+  h2{font-size:clamp(1.6rem,3.4vw,2.2rem);letter-spacing:-.02em;line-height:1.2;margin:0 0 12px;text-align:center}
+  .sub{color:var(--muted);text-align:center;max-width:680px;margin:0 auto 36px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .card h3{margin:0 0 8px;font-size:1.12rem}
+  .card p{margin:0;color:var(--muted)}
+  .card ul{margin:12px 0 0;padding-left:20px;color:var(--muted)}
+  .tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+  .steps{counter-reset:step}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .step::before{counter-increment:step;content:counter(step);display:flex;align-items:center;justify-content:center;
+    width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;margin-bottom:12px}
+  .step h3{margin:0 0 6px}.step p{margin:0;color:var(--muted)}
+  .price-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .price-card.featured{border:2px solid var(--brand);box-shadow:0 12px 32px rgba(31,94,255,.12)}
+  .price{font-size:2.4rem;font-weight:800;letter-spacing:-.03em;margin:8px 0 2px}
+  .price small{font-size:.95rem;color:var(--muted);font-weight:600}
+  .price-card ul{margin:16px 0 24px;padding-left:20px;color:var(--muted);flex:1}
+  .badge{align-self:flex-start;background:var(--brand);color:#fff;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .check{list-style:none;padding:0;margin:12px 0 0}
+  .check li{padding-left:28px;position:relative;margin-bottom:10px;color:var(--muted)}
+  .check li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+  .cross li::before{content:"✕";color:#c0392b}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px}
+  summary{font-weight:700;cursor:pointer}
+  details p{color:var(--muted);margin:10px 0 0}
+  .cta-band{background:var(--ink);color:#fff;border-radius:24px;padding:48px 32px;text-align:center}
+  .cta-band h2{color:#fff}
+  .cta-band p{color:#c6d2e0;max-width:620px;margin:0 auto 26px}
+  footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);font-size:.9rem}
+  .notice{background:#fff8e6;border:1px solid #f0dfae;border-radius:12px;padding:14px 18px;font-size:.92rem;color:#6b5a1e;margin-top:18px}
+  @media (max-width:820px){
+    .grid,.grid3,.two-col{grid-template-columns:1fr}
+    .nav nav{display:none}
+    .hero{padding:48px 0 40px}
+    section{padding:40px 0}
+  }
+  .waitlist-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left;margin-top:26px}
+  .waitlist-form label{font-weight:700;font-size:.92rem}
+  .waitlist-form input,.waitlist-form select,.waitlist-form textarea{width:100%;margin-top:6px;padding:12px 14px;border:1px solid #cbd6e2;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+  .waitlist-form .full{grid-column:1/-1}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:#dbe6f2}
+  .consent input{width:auto;margin-top:5px}
+  .form-status{min-height:1.6em;margin:14px 0 0;color:#dbe6f2}
+  .honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+  @media (max-width:820px){.waitlist-form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">CoachOps <span>Automations</span></div>
+    <nav aria-label="Main">
+      <a href="#modules">Modules</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn small" href="#waitlist">Join the waitlist</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <span class="eyebrow">For coaches &amp; consultants</span>
+    <h1>Stop running your client operations by hand.</h1>
+    <p class="lead">Install the flows you repeat every week — client onboarding, lead nurture,
+      session reminders and testimonial requests — with importable workflows, a ready-made
+      Notion hub and editable email templates. No VA. No building from scratch.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#waitlist">Join the waitlist</a>
+      <a class="btn secondary" href="#modules">See what&rsquo;s inside</a>
+    </div>
+    <p class="micro">Validation page — not on sale yet. Joining the waitlist costs nothing and commits you to nothing.</p>
+  </div>
+
+  <section id="modules">
+    <div class="wrap">
+      <h2>Four core flows, one tidy system</h2>
+      <p class="sub">Each module ships as an Make workflow blueprint, step-by-step
+        setup guide, checklist and editable email copy. Test everything with a dummy client first.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">Module 1</span>
+          <h3>Client onboarding</h3>
+          <p>When a client books or pays, the system creates their record, sends a welcome
+            email with next steps, delivers your intake form and follows up politely if they
+            don&rsquo;t reply within 48 hours.</p>
+          <ul><li>Welcome, intake &amp; gentle-reminder emails</li><li>Intake form template</li><li>Onboarding checklist</li></ul>
+        </article>
+        <article class="card">
+          <span class="tag">Module 2</span>
+          <h3>Lead nurture</h3>
+          <p>A short, human 4-email sequence over 10–14 days for people who enquired but
+            didn&rsquo;t book. It pauses automatically the moment they book or reply.</p>
+          <ul><li>4 editable emails with subject-line options</li><li>Auto-pause rules</li><li>Consent &amp; unsubscribe notes</li></ul>
+        </article>
+        <article class="card">
+          <span class="tag">Module 3</span>
+          <h3>Session reminders</h3>
+          <p>Confirmation on booking, a 24-hour reminder with prep notes and link, a 1-hour
+            nudge, and a post-session follow-up template. Cancellations update your records.</p>
+          <ul><li>Confirmation, 24h, 1h &amp; post-session templates</li><li>Editable cancellation policy text</li></ul>
+        </article>
+        <article class="card">
+          <span class="tag">Module 4</span>
+          <h3>Testimonials, asked at the right moment</h3>
+          <p>Request a testimonial when a client hits a milestone or finishes your program —
+            with a short form that captures their words and explicit permission to publish.</p>
+          <ul><li>Request, reminder &amp; thank-you emails</li><li>Permission-aware testimonial form</li><li>Ethical publishing checklist</li></ul>
+        </article>
+      </div>
+      <div class="notice"><strong>Honest scope:</strong> this pack systematizes operations you
+        already do. It does not generate clients and we don&rsquo;t guarantee income, bookings,
+        attendance or testimonials. Results depend on your offer, audience and actually using the flows.</div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">Built on tools you may already use. Your client data stays in your own accounts.</p>
+      <div class="grid3 steps">
+        <div class="step"><h3>Pick your stack</h3><p>Make for automation, Notion as your
+          Client Ops Hub, your existing email and calendar (Calendly, Acuity or Google Calendar).</p></div>
+        <div class="step"><h3>Import &amp; personalize</h3><p>Import each workflow, duplicate the
+          Notion hub, and replace clearly marked placeholders like your name and booking link.</p></div>
+        <div class="step"><h3>Test, then go live</h3><p>Run each flow with a dummy client using the
+          included checklist. Realistic total setup: 2–4 hours, spread over a weekend.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Is it for you?</h2>
+      <p class="sub">A clear fit matters more than a sale.</p>
+      <div class="two-col">
+        <div class="card">
+          <h3>Good fit if you…</h3>
+          <ul class="check">
+            <li>Already work with paying clients (1:1 or small groups)</li>
+            <li>Lose time to onboarding, follow-ups and reminders</li>
+            <li>Can follow a step-by-step guide for 20–40 minutes per flow</li>
+            <li>Want order and consistency without hiring yet</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Not for you if you…</h3>
+          <ul class="check cross">
+            <li>Don&rsquo;t have an offer or clients yet</li>
+            <li>Expect software to bring you clients by itself</li>
+            <li>Need a complex CRM or done-for-you implementation</li>
+            <li>Work in a regulated field and can&rsquo;t review your own compliance</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Simple one-time pricing</h2>
+      <p class="sub">Planned launch pricing in USD. Third-party tools (Make, Notion, email)
+        may have their own costs depending on your plan — we&rsquo;ll spell that out before you buy.</p>
+      <div class="grid3">
+        <div class="price-card">
+          <h3>Starter</h3>
+          <div class="price">$49 <small>one-time</small></div>
+          <ul>
+            <li>Setup base + Notion Client Ops Hub</li>
+            <li>Onboarding flow</li>
+            <li>Session reminders flow</li>
+            <li>Email templates for both modules</li>
+            <li>FAQ &amp; setup checklists</li>
+          </ul>
+          <a class="btn secondary" data-variant="starter" href="#waitlist">Join waitlist — Starter</a>
+        </div>
+        <div class="price-card featured">
+          <span class="badge">Most complete value</span>
+          <h3>Pro</h3>
+          <div class="price">$79 <small>one-time</small></div>
+          <ul>
+            <li>Everything in Starter</li>
+            <li>Lead nurture sequence</li>
+            <li>Testimonial system</li>
+            <li>Full setup guides for all 4 flows</li>
+            <li>12 months of template updates</li>
+            <li>90 days of email support for setup questions</li>
+          </ul>
+          <a class="btn" data-variant="pro" href="#waitlist">Join waitlist — Pro</a>
+        </div>
+        <div class="price-card">
+          <h3>Complete</h3>
+          <div class="price">$99 <small>one-time</small></div>
+          <ul>
+            <li>Everything in Pro</li>
+            <li>Alumni reactivation flow</li>
+            <li>Mini operations dashboard in Notion</li>
+            <li>Extra email variants (tone &amp; subject lines)</li>
+            <li>15-minute weekly review checklist</li>
+          </ul>
+          <a class="btn secondary" data-variant="complete" href="#waitlist">Join waitlist — Complete</a>
+        </div>
+      </div>
+      <p class="micro" style="text-align:center">License: for your own practice. Support covers installing the templates as delivered —
+        not custom builds, migrations or business consulting. Final terms will be published before any sale.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions, answered straight</h2>
+      <p class="sub">No hype, no fine-print games.</p>
+      <details>
+        <summary>Do I need to be technical?</summary>
+        <p>No coding required. You should be comfortable using Notion/Google Docs and email, and
+          able to follow a guided setup. Each flow includes a checklist and a dummy-client test.</p>
+      </details>
+      <details>
+        <summary>Which tools do I need?</summary>
+        <p>Choose Make for automation, plus Notion, your email provider and your booking
+          tool (Calendly, Acuity or Google Calendar). Some third-party plans may cost extra;
+          that will be disclosed clearly before purchase.</p>
+      </details>
+      <details>
+        <summary>Will this get me more clients?</summary>
+        <p>We don&rsquo;t promise that. This pack reduces manual admin and makes follow-up more
+          consistent. Client acquisition still depends on your offer, marketing and sales.</p>
+      </details>
+      <details>
+        <summary>Where does my client data live?</summary>
+        <p>In your own accounts. The workflows run in your Make, Notion and email — we never
+          host your client list.</p>
+      </details>
+      <details>
+        <summary>What support is included?</summary>
+        <p>Searchable FAQ plus asynchronous email support for setup questions on Pro and Complete
+          (90 days). Custom implementation and consulting are not included, so the product can
+          stay affordable and maintained.</p>
+      </details>
+      <details>
+        <summary>When does it launch?</summary>
+        <p>We&rsquo;re validating interest first. Join the waitlist and tell us your biggest manual
+          task — that feedback decides what ships first.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="waitlist">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>Want first access when it opens?</h2>
+        <p>Tell us your type of coaching/consulting and the manual task you most want off your plate.
+          This draft form only sends data after the production API endpoint is configured.</p>
+        <form class="waitlist-form" id="waitlist-form" novalidate>
+          <label>Name <input name="name" autocomplete="name" maxlength="120"></label>
+          <label>Email <input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+          <label>I am a
+            <select name="role">
+              <option value="coach">Coach</option>
+              <option value="consultant">Consultant</option>
+              <option value="other">Other service professional</option>
+            </select>
+          </label>
+          <label>Interested in
+            <select name="variant" id="variant-select">
+              <option value="general">Not sure yet</option>
+              <option value="starter">Starter — $49</option>
+              <option value="pro">Pro — $79</option>
+              <option value="complete">Complete — $99</option>
+            </select>
+          </label>
+          <label class="full">Biggest manual task right now
+            <textarea name="biggestTask" rows="3" maxlength="500" placeholder="Example: chasing intake forms and session reminders"></textarea>
+          </label>
+          <label class="honeypot" aria-hidden="true">Company website <input name="companyWebsite" tabindex="-1" autocomplete="off"></label>
+          <label class="full consent">
+            <input name="consent" type="checkbox" required>
+            <span>Email me about CoachOps beta access and launch updates. I can unsubscribe at any time.</span>
+          </label>
+          <div class="full"><button class="btn" type="submit">Join the waitlist</button></div>
+          <p class="form-status full" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>CoachOps Automations</strong> — validation page, not yet on sale. No income,
+      client or results guarantees are made or implied. Templates are operational aids, not legal,
+      tax, medical or privacy advice; review consent, email-marketing and testimonial rules that
+      apply to your practice and jurisdiction.</p>
+    <p>© 2026 CoachOps Automations (provisional name). Placeholder contact: hello@example.com.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const endpoint = document.querySelector('meta[name="coachops-api-endpoint"]')?.content.trim();
+  const form = document.getElementById('waitlist-form');
+  const status = document.getElementById('form-status');
+  const variant = document.getElementById('variant-select');
+  document.querySelectorAll('[data-variant]').forEach((link) => {
+    link.addEventListener('click', () => { variant.value = link.dataset.variant; });
+  });
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.consent = form.elements.consent.checked;
+    data.source = 'landing';
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (!endpoint) {
+      status.textContent = 'Draft mode: the waitlist API is not connected yet, so nothing was sent.';
+      return;
+    }
+    status.textContent = 'Joining…';
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok || !body.ok) throw new Error(body.error || 'Signup failed');
+      form.reset();
+      status.textContent = body.duplicate
+        ? 'You are already on the waitlist.'
+        : 'You are on the list. Check your inbox for confirmation.';
+    } catch (error) {
+      status.textContent = 'Something went wrong. Please try again later.';
+    }
+  });
+})();
+</script>
+</body>
+</html>
