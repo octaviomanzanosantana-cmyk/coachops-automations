@@ -1,0 +1,74 @@
+{
+  "format": "coachops-make-blueprint-specification",
+  "version": "0.2.0",
+  "native_make_import_tested": false,
+  "connections_required": [
+    "Make account",
+    "Notion connection",
+    "Buyer email connection"
+  ],
+  "global_rules": [
+    "Normalise email to lowercase",
+    "Search before create",
+    "Carry event_id through every module",
+    "Re-read status immediately before delayed sends",
+    "Route test_mode email to coach inbox",
+    "On error create/log Automation error task with scenario, step and event_id"
+  ],
+  "id": "CO-02",
+  "name": "CoachOps CO-02 Session Reminders",
+  "tier": "Starter",
+  "trigger": {
+    "type": "calendar_event_created_or_updated",
+    "payload": "payloads/session-created.json"
+  },
+  "modules": [
+    {
+      "step": 1,
+      "app": "Calendar/booking",
+      "action": "Receive event",
+      "required_fields": [
+        "calendar_event_id",
+        "client_email",
+        "starts_at",
+        "ends_at",
+        "time_zone",
+        "status",
+        "meeting_link"
+      ]
+    },
+    {
+      "step": 2,
+      "app": "Notion",
+      "action": "Search Sessions by Calendar event ID; create/update one row"
+    },
+    {
+      "step": 3,
+      "app": "Router",
+      "action": "Cancelled stops reminders; rescheduled updates times and clears only future reminder flags"
+    },
+    {
+      "step": 4,
+      "app": "Email",
+      "action": "Send S1 confirmation once for a new scheduled session",
+      "copy_ref": "copy/email-library.md#s1"
+    },
+    {
+      "step": 5,
+      "app": "Scheduler/checker",
+      "action": "Every 15-60 min find sessions in 23-25h with Reminder 24h sent empty; re-read status; send S2; stamp sent time"
+    },
+    {
+      "step": 6,
+      "app": "Scheduler/checker",
+      "action": "Find sessions in 45-75 min with Reminder 1h sent empty; re-read status; send S3; stamp sent time"
+    },
+    {
+      "step": 7,
+      "app": "Notion",
+      "action": "After end time create post-session task; coach approves/fills next step before S4"
+    }
+  ],
+  "idempotency_key": "calendar_event_id + reminder_type",
+  "qa_ref": "guides/qa-dry-run-checklist.md#co-02-session-reminders"
+}
