@@ -1,0 +1,12 @@
+{
+  "event_id": "evt_test_session_001",
+  "calendar_event_id": "cal_test_001",
+  "test_mode": true,
+  "client_name": "Alex Example",
+  "client_email": "alex@example.com",
+  "starts_at": "2026-12-27T16:00:00Z",
+  "ends_at": "2026-12-27T17:00:00Z",
+  "time_zone": "America/New_York",
+  "status": "Scheduled",
+  "meeting_link": "https://example.com/meeting/test"
+}
