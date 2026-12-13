@@ -1,0 +1,12 @@
+scenario,source_field,notion_database,notion_property,rule
+CO-01,client_email,Clients,Email,trim + lowercase; matching key
+CO-01,client_name,Clients,Name,required
+CO-01,program,Clients,Program,optional
+CO-01,event_id,Clients,Last automation event,deduplication/audit
+CO-02,calendar_event_id,Sessions,Calendar event ID,unique matching key
+CO-02,starts_at/ends_at,Sessions,Starts at/Ends at,preserve time zone
+CO-02,status,Sessions,Status,cancelled stops reminders
+CO-03,email,Leads,Email,trim + lowercase; matching key
+CO-03,consent_basis/date,Leads,Consent basis/Consent date,required before nurture
+CO-04,client_email,Testimonials,Email,matching key
+CO-04,permission,Testimonials,Permission,required before Approved
