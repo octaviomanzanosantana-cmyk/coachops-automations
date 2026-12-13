@@ -22,7 +22,13 @@ const required = [
   'product/make/04-testimonial-request.blueprint.json',
   'apps/web/index.html',
   'apps/api/src/app.js',
-  'apps/api/test/api.test.js'
+  'apps/api/test/api.test.js',
+  'docs/montaje.md',
+  'docs/despliegue-vercel-empresa.md',
+  'docs/despliegue-siteground.md',
+  'docs/cobro-y-entrega.md',
+  'apps/web/vercel.json',
+  'packages/db/migrations/003_orders_licenses_webhooks.sql'
 ];
 const forbiddenClaims = [
   /guaranteed income/i,
