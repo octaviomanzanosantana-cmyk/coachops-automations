@@ -1,52 +1,80 @@
 # Montaje CoachOps Automations
 
 **Última actualización:** 13 de diciembre de 2026  
-**Estado:** MVP en borrador desarrollado localmente. Nada publicado como lanzamiento, sin pagos configurados, sin gasto y sin contacto con terceros.
+**Estado:** MVP v0.2 en GitHub privado y paquete de despliegue preparado. Nada publicado como lanzamiento, sin pagos configurados, sin gasto nuevo y sin contacto con terceros.
+
+## Estado GitHub
+
+- Repo privado: `octaviomanzanosantana-cmyk/coachops-automations`.
+- Subidos **48 de 49 archivos** del snapshot local.
+- Falta `.github/workflows/ci.yml` porque la integración de Muse no tiene permiso `workflows` para crear/actualizar ese archivo.
+- El archivo CI sigue en local y en el ZIP; subirlo cuando Octavio lo añada manualmente o se amplíe el permiso.
+- Cambios locales posteriores a esa subida quedan listos en commit/ZIP; no re-subir a GitHub con aprobaciones repetidas salvo que Octavio lo pida o exista una ruta en bloque.
+
+## Decisión de despliegue
+
+Octavio decidió usar su **Vercel Pro de empresa**, ya contratado y sin coste adicional asumido para CoachOps.
+
+```text
+GitHub privado coachops-automations
+  ├─ Vercel Pro empresa → landing estática apps/web
+  └─ SiteGround Node + PostgreSQL → API, waitlist, licencias, webhooks
+       └─ Resend → email transaccional
+
+Alternativa datos/API: Supabase existente solo si coste incremental cero.
+```
+
+- Configuración Vercel exacta: `docs/despliegue-vercel-empresa.md`.
+- Root Directory: `apps/web`.
+- Output Directory: `.`.
+- Framework Preset: `Other`.
+- Install/Build Command: vacíos.
+- Production Branch: `main`.
+- Variables en Vercel: ninguna obligatoria para la landing estática; ningún secreto en cliente.
+- **No publicar todavía** hasta conectar/autorizar el team Vercel Pro de empresa correcto.
+
+La cuenta Vercel personal revisada no tenía team y el flujo Pro Trial pedía pago; queda descartada para CoachOps. No crear team personal ni confirmar tarjeta.
+
+## API, datos y email
+
+- Ruta principal: API Node en SiteGround + PostgreSQL existente.
+- Alternativa: Supabase existente solo si se confirma proyecto/schema sin coste incremental. No crear proyecto Supabase nuevo de pago para validar.
+- Migraciones: `001_init.sql`, `002_waitlist_hardening.sql`, `003_orders_licenses_webhooks.sql`.
+- Resend con subdominio de envío, SPF/DKIM/DMARC verificados antes de lista real.
+- Detalle operativo, variables, verificación y rollback: `docs/despliegue-siteground.md`.
+
+## Cobro y entrega
+
+- Recomendación: Merchant of Record.
+- Orden: Stripe Managed Payments si elegible → Paddle → Gumroad para validación rápida.
+- No configurar pagos ni cuentas hasta confirmar vendedor fiscal, asesoría Canarias/IGIC/IVA, reembolsos, licencia y soporte.
+- Webhooks firmados, idempotencia, pedidos, licencias y revocación por reembolso/chargeback: `docs/cobro-y-entrega.md`.
 
 ## Hecho en local
 
-- Producto v0.2 en `product/`: mapa del sistema, especificaciones JSON de Make para onboarding, recordatorios, nurture y testimonios; payloads ficticios; mapeo de campos; especificación y seed data del Notion Client Ops Hub; biblioteca de emails; formularios/políticas; guías de instalación; QA/dry-run; FAQ; borrador de listing.
-- Landing en `apps/web/index.html` con formulario de lista de espera accesible. En borrador no envía datos: el meta `coachops-api-endpoint` está vacío hasta configurar la API de producción.
-- API Node en `apps/api`: `/health`, `/ready`, `POST /waitlist`, validación, consentimiento obligatorio, honeypot, límite de tamaño, rate limit básico, CORS configurable, duplicados sin reenviar bienvenida, pool PostgreSQL reutilizado y timeout de Resend.
-- Migraciones PostgreSQL `001_init.sql` y `002_waitlist_hardening.sql`.
-- Verificación local: `npm run check` y `npm test` deben pasar antes de cualquier despliegue.
+- Producto v0.2 en `product/`: especificaciones Make, Notion hub, copy, guías, QA y listing borrador.
+- Landing `apps/web/index.html` con waitlist en modo borrador hasta configurar endpoint API.
+- `apps/web/vercel.json` con headers de seguridad para Root Directory `apps/web`.
+- API Node con `/health`, `/ready`, `POST /waitlist`, validación, consentimiento, honeypot, rate limit, CORS y PostgreSQL/Resend.
+- Paquete SiteGround de fallback/API y `.htaccess` de landing si hiciera falta servirla fuera de Vercel.
+- Verificación local requerida antes de commit: `npm run check` y `npm test`.
 
-## Orden de montaje cuando Octavio decida despliegue
+## Orden cuando Octavio conecte el team empresa
 
-1. Crear/confirmar repo privado GitHub `coachops-automations` en la cuenta `octaviomanzanosantana-cmyk` y subir snapshot.
-2. Elegir hosting de landing: Vercel o SiteGround, según decisión inferior.
-3. Preparar API Node en SiteGround con PostgreSQL existente, o reutilizar Supabase solo si se confirma proyecto gratis/existente sin coste incremental. No crear un proyecto Supabase nuevo de pago para validar.
-4. Ejecutar migraciones en una base/schema separada para CoachOps.
-5. Configurar variables por canal seguro: `DATABASE_URL`, `RESEND_API_KEY`, `RESEND_FROM`, `ALLOWED_ORIGIN`, `PUBLIC_SITE_URL`, `REQUIRE_DATABASE=true` en producción.
-6. Verificar dominio/subdominio Resend con SPF, DKIM y DMARC antes de enviar a una lista real.
-7. Rellenar `coachops-api-endpoint` en la landing con la URL pública de `/waitlist` solo cuando API, privacidad y consentimiento estén listos.
-8. Probar landing, `/health`, `/ready`, alta nueva, duplicado, email de bienvenida y baja/consentimiento antes de publicar.
+1. Confirmar team Vercel Pro de empresa correcto en pantalla.
+2. Importar repo privado con Root `apps/web`, Output `.`, sin build/install y sin variables secretas.
+3. Primer despliegue preview/temporal, sin dominio comercial y sin endpoint API real.
+4. Desplegar API/PostgreSQL/Resend en SiteGround o Supabase existente.
+5. Ejecutar migraciones y pruebas de waitlist/CORS/email/rollback.
+6. Rellenar `coachops-api-endpoint` solo tras verificar privacidad/consentimiento.
+7. Conectar dominio y publicar solo con aprobación expresa.
+8. Cobro solo tras vendedor fiscal, MoR aprobado y Make/Notion reales probados.
 
-## Bloqueo Vercel y decisión pendiente de Octavio
+## Bloqueos que requieren a Octavio
 
-- La cuenta Vercel revisada no muestra team ni ruta clara para activar Hobby.
-- El flujo de crear team ofrece Pro Trial/Pro. Pro Trial pide confirmar método de pago/datos de facturación y pasaría a **20 $/mes tras 14 días si no se cancela**.
-- No se creó team ni se confirmó tarjeta.
-- Decisión pendiente de Octavio, sin prisa mientras se valida en local:
-  1. Confirmar él mismo el método de pago y asumir/cancelar el trial conscientemente.
-  2. Usar otra cuenta Vercel o la cuenta de empresa si ya tiene team/plan adecuado.
-  3. Desplegar la landing en SiteGround y evitar Vercel por ahora.
-
-## Alternativa SiteGround para la landing
-
-SiteGround puede servir la landing estática y, si el plan/hosting lo permite, la API Node en el mismo entorno o subdominio:
-
-- `www`/dominio principal o subdominio de validación → archivos de `apps/web`.
-- Subdominio `api.` → proceso Node de `apps/api`, detrás de HTTPS.
-- PostgreSQL existente con schema/tablas CoachOps separadas.
-- `ALLOWED_ORIGIN` limitado al dominio exacto de la landing.
-- Resend sigue siendo el proveedor de email transaccional; no usar el correo del hosting para la lista salvo decisión expresa.
-- Ventaja: evita confirmar pago Vercel y reutiliza infraestructura ya pagada. Riesgo: hay que confirmar soporte real de Node persistente, HTTPS, variables de entorno y reinicio del proceso en el cloud concreto.
-
-## Bloqueos restantes
-
-- GitHub: OAuth conectado como `octaviomanzanosantana-cmyk`. La búsqueda del repo devolvió error de validación/permiso y las lecturas directas de `coachops-automations` devolvieron 404, compatible con repo inexistente o no seleccionado para la GitHub App. Se intentó crear el repo privado, pero la aprobación de escritura caducó y la acción no se ejecutó; no reintentar hasta que Octavio vuelva y apruebe la tarjeta o seleccione/cree el repo. ZIP local actualizado como respaldo.
-- Vercel: decisión de pago/cuenta/empresa o SiteGround, arriba.
-- Make/Notion: las especificaciones JSON aún no son blueprints nativos probados. Antes de vender hay que recrear escenarios en una cuenta Make real, exportar blueprints, reimportarlos y pasar QA; igual con el enlace duplicable de Notion en otra cuenta/workspace.
-- Comercial/legal: nombre/precios finales, marca/vendedor, marketplace, impuestos, pagos, licencia, soporte y reembolsos requieren aprobación de Octavio antes de publicar o cobrar.
-- No pedir contraseñas, tokens ni códigos por chat; usar conectores, variables seguras o que Octavio complete los pasos de facturación/cuenta.
+- Conectar/autorizar el team Vercel Pro de empresa.
+- Dominio/subdominio y marca definitivos.
+- Acceso SiteGround o confirmación Supabase existente: rutas, Node persistente, PostgreSQL, HTTPS y variables.
+- Vendedor fiscal: AQIA SL, autónomo u otra entidad; revisión asesoría.
+- Make/Notion reales: recrear/exportar/reimportar blueprints y probar enlace duplicable.
+- Aprobación expresa para publicar, captar datos reales, activar cobro o gastar.
