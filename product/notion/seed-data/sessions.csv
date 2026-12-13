@@ -1,0 +1,2 @@
+Session,Client email,Starts at,Ends at,Time zone,Status,Meeting link,Calendar event ID
+Alex Example — session,alex@example.com,2026-12-27T16:00:00Z,2026-12-27T17:00:00Z,America/New_York,Scheduled,https://example.com/meeting/test,cal_test_001
