@@ -1,0 +1,11 @@
+{
+  "event_id": "evt_test_onboarding_001",
+  "source": "booking_tool",
+  "occurred_at": "2026-12-20T10:00:00Z",
+  "test_mode": true,
+  "client_name": "Alex Example",
+  "client_email": "alex@example.com",
+  "program": "Example coaching package",
+  "first_session_at": "2026-12-27T16:00:00Z",
+  "time_zone": "America/New_York"
+}
