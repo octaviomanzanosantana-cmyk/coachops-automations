@@ -1,0 +1,19 @@
+{
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "coachops-automations",
+  "private": true,
+  "scripts": {
+    "api:dev": "node apps/api/src/server.js",
+    "check": "node --check apps/api/src/server.js && node --check apps/api/src/app.js && node --check packages/emails/index.js && node scripts/validate-product.mjs",
+    "test": "node --test apps/api/test/api.test.js",
+    "validate": "node scripts/validate-product.mjs"
+  },
+  "type": "module",
+  "version": "0.2.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}
