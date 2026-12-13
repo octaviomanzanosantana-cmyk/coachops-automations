@@ -1,0 +1,75 @@
+{
+  "format": "coachops-make-blueprint-specification",
+  "version": "0.2.0",
+  "native_make_import_tested": false,
+  "connections_required": [
+    "Make account",
+    "Notion connection",
+    "Buyer email connection"
+  ],
+  "global_rules": [
+    "Normalise email to lowercase",
+    "Search before create",
+    "Carry event_id through every module",
+    "Re-read status immediately before delayed sends",
+    "Route test_mode email to coach inbox",
+    "On error create/log Automation error task with scenario, step and event_id"
+  ],
+  "id": "CO-01",
+  "name": "CoachOps CO-01 Onboarding",
+  "tier": "Starter",
+  "trigger": {
+    "type": "booking_or_payment_webhook",
+    "choose_one_for_v1": true,
+    "payload": "payloads/onboarding-booking.json"
+  },
+  "modules": [
+    {
+      "step": 1,
+      "app": "Webhook/booking/payment",
+      "action": "Receive event",
+      "required_fields": [
+        "event_id",
+        "client_name",
+        "client_email",
+        "occurred_at",
+        "source"
+      ]
+    },
+    {
+      "step": 2,
+      "app": "Make tools",
+      "action": "Normalise email and set test_mode recipient"
+    },
+    {
+      "step": 3,
+      "app": "Notion",
+      "action": "Search Clients by Email",
+      "database": "Clients"
+    },
+    {
+      "step": 4,
+      "app": "Router",
+      "action": "Existing client updates status/event; new client creates Status=Booked, Intake status=Sent"
+    },
+    {
+      "step": 5,
+      "app": "Email",
+      "action": "Send O1 welcome/intake once",
+      "copy_ref": "copy/email-library.md#o1",
+      "guard": "welcome_sent_at is empty"
+    },
+    {
+      "step": 6,
+      "app": "Scheduler/checker",
+      "action": "After 48h re-read client; send O2 once only if Intake status=Sent and Status not Cancelled/Paused"
+    },
+    {
+      "step": 7,
+      "app": "Form webhook",
+      "action": "Intake received: update Intake status=Received, create Review intake task, send O3"
+    }
+  ],
+  "idempotency_key": "event_id + lowercase client_email",
+  "qa_ref": "guides/qa-dry-run-checklist.md#co-01-onboarding"
+}
