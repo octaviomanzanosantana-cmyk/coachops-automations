@@ -1,0 +1,60 @@
+{
+  "format": "coachops-make-blueprint-specification",
+  "version": "0.2.0",
+  "native_make_import_tested": false,
+  "connections_required": [
+    "Make account",
+    "Notion connection",
+    "Buyer email connection"
+  ],
+  "global_rules": [
+    "Normalise email to lowercase",
+    "Search before create",
+    "Carry event_id through every module",
+    "Re-read status immediately before delayed sends",
+    "Route test_mode email to coach inbox",
+    "On error create/log Automation error task with scenario, step and event_id"
+  ],
+  "id": "CO-03",
+  "name": "CoachOps CO-03 Lead Nurture",
+  "tier": "Pro",
+  "trigger": {
+    "type": "consented_lead_webhook",
+    "payload": "payloads/lead-created.json"
+  },
+  "modules": [
+    {
+      "step": 1,
+      "app": "Webhook/form",
+      "action": "Require email, source, consent_basis and consent_date; hold/reject if missing"
+    },
+    {
+      "step": 2,
+      "app": "Notion",
+      "action": "Search Leads by Email; create/update Status=Nurturing, Nurture step=0"
+    },
+    {
+      "step": 3,
+      "app": "Email/checker",
+      "action": "Send N1 day 0, N2 day 3, N3 day 7, N4 day 10-14; re-read status before each send"
+    },
+    {
+      "step": 4,
+      "app": "Webhooks",
+      "action": "Booking/reply/unsubscribe/bounce updates Status and stops sequence"
+    },
+    {
+      "step": 5,
+      "app": "Notion",
+      "action": "After N4 create one optional manual follow-up task; never loop"
+    }
+  ],
+  "stop_statuses": [
+    "Booked",
+    "Replied",
+    "Unsubscribed",
+    "Closed"
+  ],
+  "idempotency_key": "lowercase email + nurture_step",
+  "qa_ref": "guides/qa-dry-run-checklist.md#co-03co-04-pro"
+}
